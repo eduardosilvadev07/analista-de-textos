@@ -1,0 +1,10 @@
+opencv-python
+mediapipe==0.10.14
+cvzone==1.6.1
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
+pyttsx3
+pillow

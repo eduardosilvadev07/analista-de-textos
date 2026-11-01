@@ -1,0 +1,13 @@
+# Ambiente virtual (cada dev cria o seu)
+.venv/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Configurações pessoais do editor
+.vscode/
+
+# Arquivos do sistema
+Thumbs.db
+desktop.ini
