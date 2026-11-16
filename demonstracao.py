@@ -22,7 +22,6 @@ def contarPalavras(redacao):
     palavras = redacao.lower().split()
 
     palavrasValidas = []
-git push -u origin main
     for palavra in palavras:
         if palavra not in palavrasInvalidas:
             palavrasValidas.append(palavra)
