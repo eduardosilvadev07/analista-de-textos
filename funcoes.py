@@ -1,6 +1,7 @@
 #<<<<<<< HEAD
 
 #=======
+#TO MODIFICANDO AQUI
 def contarCaracteres(redacao):
     return len(redacao)
 
