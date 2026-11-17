@@ -12,13 +12,7 @@ for i in range(n):
     redacoes.append(nome)
 
 for i in redacoes:
-    redacao = input(f"Digite a redação de título {i} : ").lower()
-    a = contarPalavras(redacao)
-    numeroDePalavras.append(a)
-    b = contarFrases(redacao)
-    numeroDeFrases.append(b)
-    media = float(a / b)
-    mediaPalavrasFrases.append(media)
+    ler_redacao(i)
 
 while True:
     opcao = int(input("Qual opção você deseja ? "))

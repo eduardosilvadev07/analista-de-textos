@@ -63,6 +63,10 @@ def ler_redacao(nome):
     numeroDeCaracteres.append(contarCaracteres(redacaoNova))
     numeroDeCaracteresSemEspaco.append(conta_caracteres_sem_espacos(redacaoNova))
     numeroDeFrases.append(contarFrases(redacaoNova))
+    b = contarFrases(redacaoNova)
+    a = contarPalavras(redacaoNova)
+    media = float(a / b)
+    mediaPalavrasFrases.append(media)
 
 
 # >>>>>>> 61cf62b1a45a615e229fba43d63681cea8afe1ce
