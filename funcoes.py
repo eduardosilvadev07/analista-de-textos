@@ -39,15 +39,16 @@ def contarPalavras(redacao):
 
 
 def contarCaracteres(redacao):
-    return len(redacao)
+    return len(redacao) #conta todos os caracteres de "redacao" (caracteres com espaço)
 
 
 def conta_caracteres_sem_espacos(redacao):
-    return len(redacao.replace(" ", ""))
+    return len(redacao.replace(" ", "")) #Usa replace (substituir) para trocar o " " por "", ou seja, conta caracteres sem espaço
+                                          
 
 
 def contarFrases(redacao):
-    frases = redacao.split(".")
+    frases = redacao.split(".") #Usa o split para separar as palavras de redacao com "."
     frasesNovas = []
     for frase in frases:
         if frase != "":
