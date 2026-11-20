@@ -1,5 +1,5 @@
 # <<<<<<< HEAD
-from constantes import frequencia_palavras, STOPWORDS, limpar_texto, PONTUACAO
+from constantes import STOPWORDS, PONTUACAO
 
 
 # =======

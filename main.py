@@ -1,8 +1,8 @@
 # 1- imports
-import funcoes
+from funcoes import frequencia_palavras, limpar_texto
 import pandas as pd
 import contador as c
-from constantes import frequencia_palavras, STOPWORDS, limpar_texto, PONTUACAO
+from constantes import STOPWORDS, PONTUACAO
 
 n = int(input("Digite o número de redações que você vai inserir: "))
 redacoes = []
