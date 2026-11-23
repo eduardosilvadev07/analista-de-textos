@@ -9,12 +9,10 @@ palavras = limpar_texto(texto).split()
 frequencia = frequencia_palavras(texto)
 
 def getTop5Words(frequencia):
-    orderedWords = sorted(
-        frequencia.items(), #o .items() deixa ver os pares de chave e valor do dicionario (frequencias).
-        key=lambda item: (-item[1], item[0]) #key diz ao sorted() qual critério deve ser usado pra ordenar.
-    )
+    items = list(frequencia.items())
+    items.sort(key=lambda item: item[1], reverse=True)
 
-    top5 = orderedWords[:5]
+    top5 = items[:5]
 
     return top5
 resultado = getTop5Words(frequencia)
