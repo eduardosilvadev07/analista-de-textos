@@ -1,6 +1,13 @@
 # <<<<<<< HEAD
 from constantes import STOPWORDS, PONTUACAO
 
+# LISTAS :
+textos_das_redacoes = []
+numeroDePalavras = []
+numeroDeFrases = []
+mediaPalavrasFrases = []
+numeroDeCaracteres = []
+numeroDeCaracteresSemEspaco = []
 
 # =======
 def limpar_texto(texto):
@@ -44,7 +51,16 @@ def contarCaracteres(redacao):
 
 def conta_caracteres_sem_espacos(redacao):
     return len(redacao.replace(" ", "")) #Usa replace (substituir) para trocar o " " por "", ou seja, conta caracteres sem espaço
-                                          
+                 
+def getTop5Words(frequencia):
+    orderedWords = sorted(
+        frequencia.items(), #o .items() deixa ver os pares de chave e valor do dicionario (frequencias).
+        key=lambda item: (-item[1], item[0]) #key diz ao sorted() qual critério deve ser usado pra ordenar.
+    )
+
+    top5 = orderedWords[:5]
+
+    return top5                         
 
 
 def contarFrases(redacao):
@@ -59,11 +75,23 @@ def contarFrases(redacao):
 
 def ler_redacao(nome):
     redacaoNova = input(f"Digite a sua nova redação de título {nome} : ").lower()
-    limpar_texto(redacaoNova)
+    redacaoNovaLimpo = limpar_texto(redacaoNova)
+    
+    textos_das_redacoes.append(redacaoNova)
     frequencia_palavras(redacaoNova)
-    numeroDeCaracteres.append(contarCaracteres(redacaoNova))
+    
+    carac = contarCaracteres(redacaoNova)
+    numeroDeCaracteres.append(carac)
+    
+    
     numeroDeCaracteresSemEspaco.append(conta_caracteres_sem_espacos(redacaoNova))
-    numeroDeFrases.append(contarFrases(redacaoNova))
+    
+    frases = contarFrases(redacaoNova)
+    numeroDeFrases.append(frases)
+    
+    palavras = contarPalavras(redacaoNovaLimpo)
+    numeroDePalavras.append(palavras)
+    
     b = contarFrases(redacaoNova)
     a = contarPalavras(redacaoNova)
     media = float(a / b)
@@ -72,9 +100,3 @@ def ler_redacao(nome):
 
 # >>>>>>> 61cf62b1a45a615e229fba43d63681cea8afe1ce
 
-# LISTAS :
-numeroDePalavras = []
-numeroDeFrases = []
-mediaPalavrasFrases = []
-numeroDeCaracteres = []
-numeroDeCaracteresSemEspaco = []
