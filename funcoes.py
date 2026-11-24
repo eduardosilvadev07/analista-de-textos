@@ -1,15 +1,17 @@
-# <<<<<<< HEAD
 from constantes import STOPWORDS, PONTUACAO
 
-# LISTAS :
+# LISTAS (compartilhadas entre o terminal e a interface gráfica):
+# todas têm o mesmo tamanho e a posição i de cada lista pertence à redação i.
+nomes_das_redacoes = []
 textos_das_redacoes = []
 numeroDePalavras = []
 numeroDeFrases = []
 mediaPalavrasFrases = []
 numeroDeCaracteres = []
 numeroDeCaracteresSemEspaco = []
+palavrasDeCadaRedacao = []
 
-# =======
+
 def limpar_texto(texto):
     """Troca a pontuação por espaço e converte tudo para minúsculas."""
     for p in PONTUACAO:
@@ -46,25 +48,51 @@ def contarPalavras(redacao):
 
 
 def contarCaracteres(redacao):
-    return len(redacao) #conta todos os caracteres de "redacao" (caracteres com espaço)
+    return len(
+        redacao
+    )  # conta todos os caracteres de "redacao" (caracteres com espaço)
 
 
 def conta_caracteres_sem_espacos(redacao):
-    return len(redacao.replace(" ", "")) #Usa replace (substituir) para trocar o " " por "", ou seja, conta caracteres sem espaço
-                 
+    return len(
+        redacao.replace(" ", "")
+    )  # Usa replace (substituir) para trocar o " " por "", ou seja, conta caracteres sem espaço
+
+
 def getTop5Words(frequencia):
-    orderedWords = sorted(
-        frequencia.items(), #o .items() deixa ver os pares de chave e valor do dicionario (frequencias).
-        key=lambda item: (-item[1], item[0]) #key diz ao sorted() qual critério deve ser usado pra ordenar.
-    )
+    items = list(frequencia.items())
+    items.sort(key=lambda item: item[1], reverse=True)
 
-    top5 = orderedWords[:5]
+    top5 = items[:5]
 
-    return top5                         
+    return top5
+
+
+def findTheLongestWord(palavras):
+    if not palavras:
+        return None
+
+    return max(
+        palavras, key=len
+    )  # key informa qual caracteristica deve ser utilizada para comparação entre os elementos.
+
+
+def calculateTheAverageOfTheWords(palavras):
+    if not palavras:
+        return 0
+
+    totalCharacters = sum(len(palavra) for palavra in palavras)
+    average = totalCharacters / len(palavras)
+
+    return round(
+        average, 2
+    )  # round() arredonda um numero, e o "2" determina 2 casas decimais.
 
 
 def contarFrases(redacao):
-    frases = redacao.split(".") #Usa o split para separar as palavras de redacao com "."
+    frases = redacao.split(
+        "."
+    )  # Usa o split para separar as palavras de redacao com "."
     frasesNovas = []
     for frase in frases:
         if frase != "":
@@ -73,30 +101,52 @@ def contarFrases(redacao):
     return numeroDeFrases
 
 
-def ler_redacao(nome):
-    redacaoNova = input(f"Digite a sua nova redação de título {nome} : ").lower()
-    redacaoNovaLimpo = limpar_texto(redacaoNova)
-    
-    textos_das_redacoes.append(redacaoNova)
-    frequencia_palavras(redacaoNova)
-    
-    carac = contarCaracteres(redacaoNova)
-    numeroDeCaracteres.append(carac)
-    
-    
-    numeroDeCaracteresSemEspaco.append(conta_caracteres_sem_espacos(redacaoNova))
-    
-    frases = contarFrases(redacaoNova)
+def processar_redacao(texto):
+    """Calcula todas as métricas do texto e guarda nas listas (sem guardar o nome).
+
+    É a parte comum entre o terminal (ler_redacao) e a interface gráfica
+    (adicionar_redacao).
+    """
+    textoLimpo = limpar_texto(texto)
+
+    textos_das_redacoes.append(texto)
+    palavrasDeCadaRedacao.append(textoLimpo.split())
+
+    numeroDeCaracteres.append(contarCaracteres(texto))
+    numeroDeCaracteresSemEspaco.append(conta_caracteres_sem_espacos(texto))
+
+    frases = contarFrases(texto)
+    palavras = contarPalavras(textoLimpo)
     numeroDeFrases.append(frases)
-    
-    palavras = contarPalavras(redacaoNovaLimpo)
     numeroDePalavras.append(palavras)
-    
-    b = contarFrases(redacaoNova)
-    a = contarPalavras(redacaoNova)
-    media = float(a / b)
+
+    # Evita divisão por zero quando o texto não tem nenhuma frase
+    media = float(palavras / frases) if frases else 0.0
     mediaPalavrasFrases.append(media)
 
 
-# >>>>>>> 61cf62b1a45a615e229fba43d63681cea8afe1ce
+def ler_redacao(nome):
+    """Versão do terminal: pede o texto com input() e processa.
 
+    O nome da redação é adicionado à lista de nomes pelo main.py.
+    """
+    redacaoNova = input(f"Digite a sua nova redação de título {nome} : ")
+    processar_redacao(redacaoNova)
+
+
+def adicionar_redacao(nome, texto):
+    """Versão da interface gráfica: recebe nome e texto prontos."""
+    nomes_das_redacoes.append(nome)
+    processar_redacao(texto)
+
+
+def remover_redacao(indice):
+    """Remove a redação de todas as listas de uma vez, mantendo-as alinhadas."""
+    nomes_das_redacoes.pop(indice)
+    textos_das_redacoes.pop(indice)
+    palavrasDeCadaRedacao.pop(indice)
+    numeroDePalavras.pop(indice)
+    numeroDeFrases.pop(indice)
+    mediaPalavrasFrases.pop(indice)
+    numeroDeCaracteres.pop(indice)
+    numeroDeCaracteresSemEspaco.pop(indice)
