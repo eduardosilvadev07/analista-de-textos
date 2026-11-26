@@ -1,7 +1,8 @@
-# <<<<<<< HEAD
 from constantes import STOPWORDS, PONTUACAO
 
-# LISTAS :
+# LISTAS (compartilhadas entre o terminal e a interface gráfica):
+# todas têm o mesmo tamanho e a posição i de cada lista pertence à redação i.
+nomes_das_redacoes = []
 textos_das_redacoes = []
 numeroDePalavras = []
 numeroDeFrases = []
@@ -11,7 +12,6 @@ numeroDeCaracteresSemEspaco = []
 palavrasDeCadaRedacao = []
 
 
-# =======
 def limpar_texto(texto):
     """Troca a pontuação por espaço e converte tudo para minúsculas."""
     for p in PONTUACAO:
@@ -101,35 +101,52 @@ def contarFrases(redacao):
     return numeroDeFrases
 
 
-def ler_redacao(nome):
-    palavras = []
-    # função principal para a leitura das redações;
-    redacaoNova = input(f"Digite a sua nova redação de título {nome} : ").lower()
-    redacaoNovaLimpo = limpar_texto(
-        redacaoNova
-    )  # Nessa linha é feita sua limpeza, onde a nova redação
+def processar_redacao(texto):
+    """Calcula todas as métricas do texto e guarda nas listas (sem guardar o nome).
 
-    palavras = redacaoNovaLimpo.split()
-    palavrasDeCadaRedacao.append(palavras)
+    É a parte comum entre o terminal (ler_redacao) e a interface gráfica
+    (adicionar_redacao).
+    """
+    textoLimpo = limpar_texto(texto)
 
-    textos_das_redacoes.append(redacaoNova)
-    frequencia_palavras(redacaoNova)
+    textos_das_redacoes.append(texto)
+    palavrasDeCadaRedacao.append(textoLimpo.split())
 
-    carac = contarCaracteres(redacaoNova)
-    numeroDeCaracteres.append(carac)
+    numeroDeCaracteres.append(contarCaracteres(texto))
+    numeroDeCaracteresSemEspaco.append(conta_caracteres_sem_espacos(texto))
 
-    numeroDeCaracteresSemEspaco.append(conta_caracteres_sem_espacos(redacaoNova))
-
-    frases = contarFrases(redacaoNova)
+    frases = contarFrases(texto)
+    palavras = contarPalavras(textoLimpo)
     numeroDeFrases.append(frases)
-
-    palavras = contarPalavras(redacaoNovaLimpo)
     numeroDePalavras.append(palavras)
 
-    b = contarFrases(redacaoNova)
-    a = contarPalavras(redacaoNova)
-    media = float(a / b)
+    # Evita divisão por zero quando o texto não tem nenhuma frase
+    media = float(palavras / frases) if frases else 0.0
     mediaPalavrasFrases.append(media)
 
 
-# >>>>>>> 61cf62b1a45a615e229fba43d63681cea8afe1ce
+def ler_redacao(nome):
+    """Versão do terminal: pede o texto com input() e processa.
+
+    O nome da redação é adicionado à lista de nomes pelo main.py.
+    """
+    redacaoNova = input(f"Digite a sua nova redação de título {nome} : ")
+    processar_redacao(redacaoNova)
+
+
+def adicionar_redacao(nome, texto):
+    """Versão da interface gráfica: recebe nome e texto prontos."""
+    nomes_das_redacoes.append(nome)
+    processar_redacao(texto)
+
+
+def remover_redacao(indice):
+    """Remove a redação de todas as listas de uma vez, mantendo-as alinhadas."""
+    nomes_das_redacoes.pop(indice)
+    textos_das_redacoes.pop(indice)
+    palavrasDeCadaRedacao.pop(indice)
+    numeroDePalavras.pop(indice)
+    numeroDeFrases.pop(indice)
+    mediaPalavrasFrases.pop(indice)
+    numeroDeCaracteres.pop(indice)
+    numeroDeCaracteresSemEspaco.pop(indice)
