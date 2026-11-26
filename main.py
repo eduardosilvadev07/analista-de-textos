@@ -48,9 +48,22 @@ while True:
 
         case 2:
             # Estatística
+            print("|======== Estatísticas ========|")
+            print("\nRedações disponíveis:")
+            for i, redacao in enumerate(redacoes):
+                print(f"{i + 1} -> {redacao}")
+
+            escolha = int(input("\nQual redação deseja analisar? "))
+
+            if escolha < 1 or escolha > len(redacoes):
+                print("Número de redação inválido!")
+                continue
+
+            textoEscolhido = textos_das_redacoes[escolha - 1]
+            palavras = palavrasDeCadaRedacao[escolha - 1]
+            
             while True:
                 print("""
-                |======== Estatísticas ========|
                 1 -> 5 palavras mis frequentes
                 2 -> Encontrar a palavra mais longa
                 3 -> Calcular tamanho médio das palavras
@@ -58,14 +71,24 @@ while True:
                 """)
 
                 opcaoEstatistica = int(input("Escolha uma opção: "))
-
+                #Lista com as palavras de cada redação = palavrasDeCadaRedacao, são listas com palavras dentro dessa lista, palavrasDeCadaRedacao[0] corresponde a todas as palavras da redação de índice 0
                 match opcaoEstatistica:
                     case 1:
-                        print("5 palavras mais frequentes")
+                        frequencia = frequencia_palavras(
+                            textos_das_redacoes[escolha - 1]
+                        )
+
+                        resultado = getTop5Words(frequencia)
+
+                        print("\n5 palavras mais frequentes:")
+                        for palavra, quantidade in resultado:
+                            print(f"{palavra}: {quantidade} vezes")
                     case 2:
-                        print("Palavra mais longa")
+                        resultado = findTheLongestWord(palavras)
+                        print(f"\nPalavra mais longa: {resultado}")
                     case 3:
-                        print("Tamanho médio das palavras")
+                        resultado = calculateTheAverageOfTheWords(palavras)
+                        print(f"\nTamanho médio: {resultado} caracteres")
                     case 0:
                         print("Voltando ao menu principal...")
                     case _:
@@ -74,7 +97,6 @@ while True:
             # Remover redação;
             """
             Aqui o usuário vai conseguir remover quaisquer redação do tabela, por meio da função pré definida pop do python.
-            kkkkkkkkkkkkkkkkkkkkkkkklma
             """
             while True:
                 contador = 1
@@ -101,13 +123,15 @@ while True:
                 for i in redacoes:
                     # Nesse if, fazemos a busca de quando a escolha ficará igual ao índice, confirmando qual redação será removida.
                     if indice == escolha:
-                        remover = indice
+                        #Quando é descoberto qual indice é esolhido e qual redação ele corresponde temos a atribuição desse valor a variável remover.
+                        remover = indice 
                     indice += 1  # A cada loop é somado 1 ao indice.
 
                 print("\n")
                 print(f"Redação de nome : {redacoes[remover]} \n Removida com sucesso!")
                 print("\n")
                 redacoes.pop(remover)
+                # pop(), por meio do índice que foi descoberto a gente faz o pop, removendo o elemento de cada lista correspondente a aquela redação que corresponda a variável remover.
                 numeroDePalavras.pop(remover)
                 numeroDeFrases.pop(remover)
                 mediaPalavrasFrases.pop(remover)
@@ -136,6 +160,8 @@ while True:
             #
             print("Tamanho médio das palavras.")
             ler_redacao()
+            print('')
+            print(f'')
         case 0:
             #
             print("Menu encerrado.")
