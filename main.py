@@ -1,9 +1,11 @@
 # 1- imports
 from funcoes import *
+import re
 import pandas as pd
 import contador as c
-from constantes import STOPWORDS, PONTUACAO
 from interface import abrir_interface
+from funcoes import frequencia_palavras, limpar_texto
+from constantes import STOPWORDS, PONTUACAO
 
 """Este é o bloco responsável por dar inicio ao programa, ele pede para voce inserir quantas redações deseja;
 O total é guardado e no loop for, o usuário irá inserir a 1º redação(tendo contagem para cada uma, i +1) e nome entra na lista de redações

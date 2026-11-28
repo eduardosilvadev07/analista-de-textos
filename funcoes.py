@@ -1,4 +1,7 @@
 from constantes import STOPWORDS, PONTUACAO
+import re
+import sys
+import time
 
 # LISTAS (compartilhadas entre o terminal e a interface gráfica):
 # todas têm o mesmo tamanho e a posição i de cada lista pertence à redação i.
@@ -90,8 +93,8 @@ def calculateTheAverageOfTheWords(palavras):
 
 
 def contarFrases(redacao):
-    frases = redacao.split(
-        "."
+    frases = re.split(
+        r'(?<=[.!?])\s+', redacao.strip()
     )  # Usa o split para separar as palavras de redacao com "."
     frasesNovas = []
     for frase in frases:
@@ -125,13 +128,35 @@ def processar_redacao(texto):
     mediaPalavrasFrases.append(media)
 
 
-def ler_redacao(nome):
-    """Versão do terminal: pede o texto com input() e processa.
+def _ler_pendente():
+    """Lê o que já está esperando no teclado (o resto do texto colado)."""
+    if sys.platform == "win32":
+        import msvcrt
 
-    O nome da redação é adicionado à lista de nomes pelo main.py.
-    """
-    redacaoNova = input(f"Digite a sua nova redação de título {nome} : ")
-    processar_redacao(redacaoNova)
+        chars = []
+        while msvcrt.kbhit():
+            chars.append(msvcrt.getwch())
+        texto = "".join(chars).replace("\r\n", "\n").replace("\r", "\n")
+        return texto.split("\n")
+    else:
+        import select
+
+        linhas = []
+        while select.select([sys.stdin], [], [], 0)[0]:
+            linha = sys.stdin.readline()
+            if not linha:
+                break
+            linhas.append(linha.rstrip("\n"))
+        return linhas
+
+
+def ler_redacao(nome):
+    print(f"Cole a redação de título {nome} e aperte Enter:")
+    linhas = [input()]
+    time.sleep(0.3)  # dá tempo de o resto do texto colado chegar
+    linhas += _ler_pendente()
+    texto = "\n".join(l for l in linhas if l.strip())
+    processar_redacao(texto)
 
 
 def adicionar_redacao(nome, texto):
