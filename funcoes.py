@@ -94,7 +94,7 @@ def calculateTheAverageOfTheWords(palavras):
 
 def contarFrases(redacao):
     frases = re.split(
-        r'(?<=[.!?])\s+', redacao.strip()
+        r"(?<=[.!?])\s+", redacao.strip()
     )  # Usa o split para separar as palavras de redacao com "."
     frasesNovas = []
     for frase in frases:
@@ -128,7 +128,7 @@ def processar_redacao(texto):
     mediaPalavrasFrases.append(media)
 
 
-def _ler_pendente():
+def _ler_pendente():  # Trecho feito com IA
     """Lê o que já está esperando no teclado (o resto do texto colado)."""
     if sys.platform == "win32":
         import msvcrt
@@ -150,7 +150,7 @@ def _ler_pendente():
         return linhas
 
 
-def ler_redacao(nome):
+def ler_redacao(nome):  # Trecho corrijido com auxilio de IA
     print(f"Cole a redação de título {nome} e aperte Enter:")
     linhas = [input()]
     time.sleep(0.3)  # dá tempo de o resto do texto colado chegar
