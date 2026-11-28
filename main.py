@@ -73,7 +73,7 @@ while True:
                 print("""
                 1 -> 5 palavras mais frequentes
                 2 -> Encontrar a palavra mais longa
-                3 -> Calcular tamanho médio das palavras
+                3 -> Calcular média (palavras/frase)
                 0 -> Voltar ao menu principal
                 """)
 
@@ -94,8 +94,8 @@ while True:
                         resultado = findTheLongestWord(palavras)
                         print(f"\nPalavra mais longa: {resultado}")
                     case 3:
-                        resultado = calculateTheAverageOfTheWords(palavras)
-                        print(f"\nTamanho médio: {resultado} caracteres")
+                        resultado = calculateTheAverageOfTheWords(textoEscolhido)
+                        print(f"\nMédia de palavras por frase: {resultado}")
                     case 0:
                         print("Voltando ao menu principal...")
                         break
