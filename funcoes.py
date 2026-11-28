@@ -57,9 +57,12 @@ def contarCaracteres(redacao):
 
 
 def conta_caracteres_sem_espacos(redacao):
-    return len(
-        redacao.replace(" ", "")
-    )  # Usa replace (substituir) para trocar o " " por "", ou seja, conta caracteres sem espaço
+    # Divide o texto onde houver espaços, quebras de linha ou tabulações
+    # e junta as partes sem separadores.
+    texto_sem_espacos = "".join(redacao.split())
+
+    # Retorna a quantidade de caracteres restantes.
+    return len(texto_sem_espacos)
 
 
 def getTop5Words(frequencia):
@@ -80,16 +83,16 @@ def findTheLongestWord(palavras):
     )  # key informa qual caracteristica deve ser utilizada para comparação entre os elementos.
 
 
-def calculateTheAverageOfTheWords(redacao):
-    totalWords = contarPalavras(redacao)
-    totalSentences = contarFrases(redacao)
-
-    if totalSentences == 0:
+def calculateTheAverageOfTheWords(palavras):
+    if not palavras:
         return 0
 
-    average = totalWords / totalSentences
+    totalCharacters = sum(len(palavra) for palavra in palavras)
+    average = totalCharacters / len(palavras)
 
-    return round(average, 2)# round() arredonda um numero, e o "2" determina 2 casas decimais.
+    return round(
+        average, 2
+    )  # round() arredonda um numero, e o "2" determina 2 casas decimais.
 
 
 def contarFrases(redacao):
