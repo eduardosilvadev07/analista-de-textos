@@ -519,8 +519,11 @@ class InterfaceRedacoes:
 
         palavras = f.palavrasDeCadaRedacao[indice]
         self.lbl_longa.config(text=f.findTheLongestWord(palavras) or "—")
-        media = f.calculateTheAverageOfTheWords(palavras)
-        self.lbl_media_palavras.config(text=f"{media} caracteres")
+        media = f.calculateTheAverageOfTheWords(
+            f.numeroDePalavras[indice],
+            f.numeroDeFrases[indice]
+        )
+        self.lbl_media_palavras.config(text=f"{media} palavras/frase")
 
     def _mostrar_vazio(self):
         self.lbl_titulo.config(text="Nenhuma redação cadastrada")

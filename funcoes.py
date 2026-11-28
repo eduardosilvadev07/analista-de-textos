@@ -90,20 +90,9 @@ def calculateTheAverageOfTheWords(redacao):
     if totalSentences == 0:
         return 0
 
-    totalCharacters = sum(len(palavra) for palavra in palavras)
-    average = totalCharacters / len(palavras)
     average = totalWords / totalSentences
 
-    return round(
-        average, 2
-    )  # round() arredonda um numero, e o "2" determina 2 casas decimais.
-    return round(
-        average, 2
-    )  # round() arredonda um numero, e o "2" determina 2 casas decimais.
-
-    return round(
-        average, 2
-    )  # round() arredonda um numero, e o "2" determina 2 casas decimais.
+    return round(average, 2)  # round() arredonda um numero, e o "2" determina 2 casas decimais.
 
 
 def contarFrases(redacao):
