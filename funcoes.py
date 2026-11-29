@@ -37,16 +37,27 @@ def frequencia_palavras(texto):
 
 
 def contarPalavras(redacao):
-
+    # Percorre cada sinal de pontuação definido na lista PONTUACAO.
     for pontuacao in PONTUACAO:
+        # Remove o sinal de pontuação do texto.
         redacao = redacao.replace(pontuacao, "")
+
+    # Converte o texto para letras minúsculas e separa em palavras.
     palavras = redacao.lower().split()
 
+    # Cria uma lista para guardar as palavras que não são stopwords.
     palavrasValidas = []
+
+    # Percorre as palavras encontradas no texto.
     for palavra in palavras:
+        # Adiciona à lista apenas palavras que não estão em STOPWORDS.
         if palavra not in STOPWORDS:
             palavrasValidas.append(palavra)
+
+    # Conta quantas palavras válidas foram encontradas.
     numeroDePalavras = len(palavrasValidas)
+
+    # Devolve a quantidade encontrada.
     return numeroDePalavras
 
 
