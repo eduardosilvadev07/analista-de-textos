@@ -192,10 +192,12 @@ while True:
             abrir_interface()
 
         case 0:
-            #
+            # O programa encerra quando o usuário digita zero(O loop While é quebrado)
             print("Menu encerrado.")
             break
 
-        case _:
+        case (
+            _
+        ):  # Esse case so exsite quando o usuário coloca uma opção que não existe no menu, por exemplo 8.
             print("Opção não existe")
             continue
