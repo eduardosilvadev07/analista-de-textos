@@ -83,9 +83,7 @@ def findTheLongestWord(palavras):
     )  # key informa qual caracteristica deve ser utilizada para comparação entre os elementos.
 
 
-def calculateTheAverageOfTheWords(redacao):
-    totalWords = contarPalavras(redacao)
-    totalSentences = contarFrases(redacao)
+def calculateTheAverageOfTheWords(totalWords, totalSentences):
 
     if totalSentences == 0:
         return 0
