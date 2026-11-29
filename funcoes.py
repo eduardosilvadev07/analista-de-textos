@@ -152,11 +152,18 @@ def _ler_pendente():  # Trecho feito com IA
 
 
 def ler_redacao(nome):  # Trecho corrijido com auxilio de IA
-    print(f"Cole a redação de título {nome} e aperte Enter:")
-    linhas = [input()]
-    time.sleep(0.3)  # dá tempo de o resto do texto colado chegar
-    linhas += _ler_pendente()
-    texto = "\n".join(l for l in linhas if l.strip())
+    while True:
+        print(f"Cole a redação de título {nome} e aperte Enter:")
+        linhas = [input()]
+        time.sleep(0.3)  # dá tempo de o resto do texto colado chegar
+        linhas += _ler_pendente()
+        # Guarda o texto exatamente como foi digitado (espaços também contam
+        # como caracteres); só tira as quebras de linha que sobram no final.
+        texto = "\n".join(linhas).rstrip("\n")
+        # Não aceita redação vazia (senão todas as contagens ficam 0)
+        if texto != "":
+            break
+        print("A redação não pode ficar vazia! Digite ou cole o texto.")
     processar_redacao(texto)
 
 

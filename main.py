@@ -11,7 +11,12 @@ from constantes import STOPWORDS, PONTUACAO
 O total é guardado e no loop for, o usuário irá inserir a 1º redação(tendo contagem para cada uma, i +1) e nome entra na lista de redações
 em ultimo, append adiciona um objeto ao final da lista, e por último é chamado uma função criada para ler e mostrar a redação.
 """
-n = int(input("Digite o número de redações que você vai inserir: "))
+while True:
+    try:
+        n = int(input("Digite o número de redações que você vai inserir: "))
+        break
+    except ValueError:
+        print("Opção inválida! Digite um número.")
 
 # "redacoes" é a MESMA lista de nomes usada pela interface gráfica (nomes_das_redacoes),
 # por isso o que for adicionado/removido aqui aparece na janela e vice-versa.
@@ -34,9 +39,13 @@ while True:
     5 -> Abrir interface gráfica (janela tkinter);
     0 -> Sair do menu!
     """)
-    opcao = int(
-        input("Qual opção você deseja ? ")
-    )  #  Pede a opção, de 0 a 5, sendo 0 a saída.
+    try:
+        opcao = int(
+            input("Qual opção você deseja ? ")
+        )  #  Pede a opção, de 0 a 5, sendo 0 a saída.
+    except ValueError:
+        print("Opção inválida! Digite um número.")
+        continue
 
     match opcao:
         # Tabela de comparação:
@@ -60,7 +69,11 @@ while True:
             for i, redacao in enumerate(redacoes):
                 print(f"{i + 1} -> {redacao}")
 
-            escolha = int(input("\nQual redação deseja analisar? "))
+            try:
+                escolha = int(input("\nQual redação deseja analisar? "))
+            except ValueError:
+                print("Opção inválida! Digite um número.")
+                continue
 
             if escolha < 1 or escolha > len(redacoes):
                 print("Número de redação inválido!")
@@ -77,7 +90,11 @@ while True:
                 0 -> Voltar ao menu principal
                 """)
 
-                opcaoEstatistica = int(input("Escolha uma opção: "))
+                try:
+                    opcaoEstatistica = int(input("Escolha uma opção: "))
+                except ValueError:
+                    print("Opção inválida! Digite um número.")
+                    continue
                 # Lista com as palavras de cada redação = palavrasDeCadaRedacao, são listas com palavras dentro dessa lista, palavrasDeCadaRedacao[0] corresponde a todas as palavras da redação de índice 0
                 match opcaoEstatistica:
                     case 1:
@@ -94,7 +111,9 @@ while True:
                         resultado = findTheLongestWord(palavras)
                         print(f"\nPalavra mais longa: {resultado}")
                     case 3:
-                        resultado = calculateTheAverageOfTheWords(textoEscolhido)
+                        resultado = calculateTheAverageOfTheWords(
+                            numeroDePalavras[escolha - 1], numeroDeFrases[escolha - 1]
+                        )
                         print(f"\nMédia de palavras por frase: {resultado}")
                     case 0:
                         print("Voltando ao menu principal...")
@@ -106,6 +125,10 @@ while True:
             """
             Aqui o usuário vai conseguir remover quaisquer redação do tabela, por meio da função remover_redacao (que usa o pop do python em todas as listas).
             """
+            if len(redacoes) == 0:
+                print("Não há redação para remover.")
+                continue
+
             while True:
                 contador = 1
                 print("Remover redação do sistema")
@@ -114,7 +137,11 @@ while True:
                     print(f"{contador}- {i}")
                     contador += 1
                 print("\n")
-                escolha = int(input("Qual redação você quer remover ? "))
+                try:
+                    escolha = int(input("Qual redação você quer remover ? "))
+                except ValueError:
+                    print("Opção inválida! Digite um número.")
+                    continue
                 if escolha >= contador or escolha < 1:
                     # A lógica desse if é a seguinte : depois do for, o contador vale (quantidade de redações + 1),
                     # então a escolha precisa ser menor que o contador e não pode ser menor do que um, senão é uma opção inválida.
