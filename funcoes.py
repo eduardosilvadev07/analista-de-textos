@@ -83,7 +83,7 @@ def conta_caracteres_sem_espacos(redacao):
     return len(texto_sem_espacos)
 
 
-def getTop5Words(frequencia):
+def getTop5Words(frequencia): #Davi
     # Transforma os pares do dicionário em uma lista de tuplas:
     # cada tupla contém uma palavra e sua frequência.
     items = list(frequencia.items())
@@ -98,7 +98,7 @@ def getTop5Words(frequencia):
     return top5
 
 
-def findTheLongestWord(palavras):
+def findTheLongestWord(palavras): #Davi
     # Se a lista estiver vazia, não há palavra mais longa para retornar.
     if not palavras:
         return None
@@ -108,7 +108,7 @@ def findTheLongestWord(palavras):
     return max(palavras, key=len)
 
 
-def calculateTheAverageOfTheWords(totalWords, totalSentences):
+def calculateTheAverageOfTheWords(totalWords, totalSentences): #Davi
     # Evita divisão por zero caso não existam frases.
     if totalSentences == 0:
         return 0
@@ -118,6 +118,24 @@ def calculateTheAverageOfTheWords(totalWords, totalSentences):
 
     # Arredonda a média para duas casas decimais e devolve o resultado.
     return round(average, 2)
+
+
+def calcularTamanhoMedioDasPalavras(palavras):
+    # Calcula o tamanho médio (em letras) de todas as palavras da redação.
+    # Recebe a lista de palavras já sem pontuação (stopwords incluídas).
+
+    # Evita divisão por zero caso a lista esteja vazia.
+    if not palavras:
+        return 0
+
+    # Soma a quantidade de letras de todas as palavras.
+    totalDeLetras = sum(len(palavra) for palavra in palavras)
+
+    # Divide o total de letras pelo número de palavras.
+    media = totalDeLetras / len(palavras)
+
+    # Arredonda para duas casas decimais e devolve o resultado.
+    return round(media, 2)
 
 
 def contarFrases(redacao):
@@ -205,7 +223,7 @@ def _ler_pendente():  # Trecho feito com IA
         return linhas
 
 
-def ler_redacao(nome):  # Trecho corrigido com auxílio de IA
+def ler_redacao(nome):  # Trecho corrigido com auxílio de IA (Feito por Eduardo e João Gabriel)
     # Continua pedindo o texto até que uma redação não vazia seja informada.
     while True:
         print(f"Cole a redação de título {nome} e aperte Enter:")
@@ -234,7 +252,7 @@ def ler_redacao(nome):  # Trecho corrigido com auxílio de IA
     processar_redacao(texto)
 
 
-def adicionar_redacao(nome, texto):
+def adicionar_redacao(nome, texto): #Eduardo
     """Adiciona uma redação recebida pela interface gráfica."""
 
     # Guarda o nome da redação na lista de nomes.
@@ -244,7 +262,7 @@ def adicionar_redacao(nome, texto):
     processar_redacao(texto)
 
 
-def remover_redacao(indice):
+def remover_redacao(indice): #Eduardo
     """Remove uma redação de todas as listas, mantendo os dados alinhados."""
 
     # Remove, na posição indicada, os dados correspondentes à redação.
