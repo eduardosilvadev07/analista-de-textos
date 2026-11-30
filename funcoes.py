@@ -120,6 +120,24 @@ def calculateTheAverageOfTheWords(totalWords, totalSentences):
     return round(average, 2)
 
 
+def calcularTamanhoMedioDasPalavras(palavras):
+    # Calcula o tamanho médio (em letras) de todas as palavras da redação.
+    # Recebe a lista de palavras já sem pontuação (stopwords incluídas).
+
+    # Evita divisão por zero caso a lista esteja vazia.
+    if not palavras:
+        return 0
+
+    # Soma a quantidade de letras de todas as palavras.
+    totalDeLetras = sum(len(palavra) for palavra in palavras)
+
+    # Divide o total de letras pelo número de palavras.
+    media = totalDeLetras / len(palavras)
+
+    # Arredonda para duas casas decimais e devolve o resultado.
+    return round(media, 2)
+
+
 def contarFrases(redacao):
     # Divide o texto após sinais de pontuação de fim de frase (. ! ?)
     # quando houver espaço depois deles.

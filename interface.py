@@ -586,6 +586,7 @@ class InterfaceRedacoes:
         linha.pack(fill="x")
         linha.columnconfigure(0, weight=1, uniform="est")
         linha.columnconfigure(1, weight=1, uniform="est")
+        linha.columnconfigure(2, weight=1, uniform="est")
 
         cartao_longa = self._cartao(linha, "Palavra mais longa")
         cartao_longa.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
@@ -609,7 +610,7 @@ class InterfaceRedacoes:
         self.lbl_longa_info.pack(fill="x")
 
         cartao_media = self._cartao(linha, "Média de palavras por frase")
-        cartao_media.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
+        cartao_media.grid(row=0, column=1, sticky="nsew", padx=8)
         self.lbl_media_palavras = tk.Label(
             cartao_media,
             text="—",
@@ -628,6 +629,27 @@ class InterfaceRedacoes:
             anchor="w",
         )
         self.lbl_media_info.pack(fill="x")
+
+        cartao_tamanho = self._cartao(linha, "Tamanho médio das palavras")
+        cartao_tamanho.grid(row=0, column=2, sticky="nsew", padx=(8, 0))
+        self.lbl_tamanho_medio = tk.Label(
+            cartao_tamanho,
+            text="—",
+            bg=BRANCO,
+            fg=AZUL_ESCURO,
+            font=self.fonte(22, "bold"),
+            anchor="w",
+        )
+        self.lbl_tamanho_medio.pack(fill="x")
+        self.lbl_tamanho_info = tk.Label(
+            cartao_tamanho,
+            text="",
+            bg=BRANCO,
+            fg=CINZA_SUAVE,
+            font=self.fonte(10),
+            anchor="w",
+        )
+        self.lbl_tamanho_info.pack(fill="x")
 
         cartao_top = self._cartao(self.conteudo_est, "5 palavras mais frequentes")
         cartao_top.pack(fill="both", expand=True, pady=(16, 0))
@@ -1109,6 +1131,12 @@ class InterfaceRedacoes:
         self.lbl_media_info.config(
             text=f"{f.numeroDePalavras[indice]} palavras em "
             f"{f.numeroDeFrases[indice]} frases"
+        )
+
+        tamanho_medio = f.calcularTamanhoMedioDasPalavras(palavras)
+        self.lbl_tamanho_medio.config(text=f"{tamanho_medio}")
+        self.lbl_tamanho_info.config(
+            text=f"letras por palavra ({len(palavras)} palavras)"
         )
 
     def _mostrar_vazio(self):

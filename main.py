@@ -87,6 +87,7 @@ while True:
                 1 -> 5 palavras mais frequentes
                 2 -> Encontrar a palavra mais longa
                 3 -> Calcular média (palavras/frase)
+                4 -> Tamanho médio das palavras
                 0 -> Voltar ao menu principal
                 """)
 
@@ -115,6 +116,11 @@ while True:
                             numeroDePalavras[escolha - 1], numeroDeFrases[escolha - 1]
                         )
                         print(f"\nMédia de palavras por frase: {resultado}")
+                    case 4:
+                        resultado = calcularTamanhoMedioDasPalavras(palavras)
+                        print(
+                            f"\nTamanho médio das palavras da redação {redacoes[escolha - 1]}: {resultado} letras"
+                        )
                     case 0:
                         print("Voltando ao menu principal...")
                         break
