@@ -2,7 +2,7 @@
 from funcoes import frequencia_palavras, limpar_texto
 from constantes import STOPWORDS, PONTUACAO
 
-assert len(STOPWORDS) == 24  # K = 29
+assert len(STOPWORDS) == 29  # K = 29
 
 
 def limpar_texto(texto):
